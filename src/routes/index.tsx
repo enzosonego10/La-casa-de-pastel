@@ -28,8 +28,8 @@ const iceCreamAsset = localImage("foto3.png");
 const acaiAsset = localImage("foto4.png");
 const mealAsset = localImage("foto5.jpeg");
 const crabAsset = localImage("foto6.png");
-const logoHorizontalAsset = localImage("logo-grande.jpeg");
-const logoMarkAsset = localImage("logo.jpeg");
+const logoHorizontalAsset = localImage("logo-grande-transparent.png");
+const logoMarkAsset = localImage("logo-transparent.png");
 const heroAsset = localImage("fundo-site.jpeg");
 import { CartDrawer } from "@/components/CartDrawer";
 import { categories, menuItems, type CategoryFilter, type MenuItem } from "@/data/menu";
@@ -186,7 +186,7 @@ function Index() {
             <img
               src={logoHorizontalAsset.url}
               alt="La Casa de Pastel"
-              className="h-14 w-44 object-contain sm:w-52"
+              className="h-16 w-56 object-contain sm:h-20 sm:w-64"
             />
           </a>
 
@@ -667,7 +667,7 @@ function Index() {
             <img
               src={logoHorizontalAsset.url}
               alt="La Casa de Pastel"
-              className="h-20 w-60 object-contain object-left"
+              className="h-28 w-80 object-contain object-left"
             />
             <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
               Pastéis, lanches e muito sabor. Monte seu pedido online e finalize direto no WhatsApp.
