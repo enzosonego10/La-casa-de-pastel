@@ -17,16 +17,20 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
-import burgerAsset from "@/assets/burger.webp.asset.json";
-import hotdogAsset from "@/assets/foto-1.webp.asset.json";
-import shrimpAsset from "@/assets/foto-2.webp.asset.json";
-import iceCreamAsset from "@/assets/foto-3.webp.asset.json";
-import acaiAsset from "@/assets/foto-4.webp.asset.json";
-import mealAsset from "@/assets/foto-5.webp.asset.json";
-import crabAsset from "@/assets/foto-6.webp.asset.json";
-import logoHorizontalAsset from "@/assets/logo-horizontal.webp.asset.json";
-import logoMarkAsset from "@/assets/logo-marca.webp.asset.json";
-import heroAsset from "@/assets/pastel-hero.webp.asset.json";
+const localImage = (filename: string) => ({
+  url: `${import.meta.env.BASE_URL}site-images/${filename}`,
+});
+
+const burgerAsset = localImage("hamburguer.png");
+const hotdogAsset = localImage("foto1.png");
+const shrimpAsset = localImage("foto2.png");
+const iceCreamAsset = localImage("foto3.png");
+const acaiAsset = localImage("foto4.png");
+const mealAsset = localImage("foto5.jpeg");
+const crabAsset = localImage("foto6.png");
+const logoHorizontalAsset = localImage("logo-grande.jpeg");
+const logoMarkAsset = localImage("logo.jpeg");
+const heroAsset = localImage("fundo-site.jpeg");
 import { CartDrawer } from "@/components/CartDrawer";
 import { categories, menuItems, type CategoryFilter, type MenuItem } from "@/data/menu";
 import { formatCurrency, getCartCount, getCartTotal, type CartLine } from "@/lib/order";

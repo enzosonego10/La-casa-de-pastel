@@ -1,11 +1,15 @@
-import burgerImage from "@/assets/burger.webp.asset.json";
-import hotdogImage from "@/assets/foto-1.webp.asset.json";
-import shrimpImage from "@/assets/foto-2.webp.asset.json";
-import iceCreamImage from "@/assets/foto-3.webp.asset.json";
-import acaiImage from "@/assets/foto-4.webp.asset.json";
-import mealImage from "@/assets/foto-5.webp.asset.json";
-import crabImage from "@/assets/foto-6.webp.asset.json";
-import pastelImage from "@/assets/pastel-hero.webp.asset.json";
+const localImage = (filename: string) => ({
+  url: `${import.meta.env.BASE_URL}site-images/${filename}`,
+});
+
+const burgerImage = localImage("hamburguer.png");
+const hotdogImage = localImage("foto1.png");
+const shrimpImage = localImage("foto2.png");
+const iceCreamImage = localImage("foto3.png");
+const acaiImage = localImage("foto4.png");
+const mealImage = localImage("foto5.jpeg");
+const crabImage = localImage("foto6.png");
+const pastelImage = localImage("fundo-site.jpeg");
 
 export const categories = ["Todos", "Pastéis", "Lanches", "Marmitas", "Açaí & gelatos"] as const;
 
