@@ -1,0 +1,56 @@
+name: Deploy La Casa de Pastel to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Build static site
+        run: bun run build
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p pages-artifact
+          if [ -d .output/public ]; then
+            cp -R .output/public/. pages-artifact
+          elif [ -d dist ]; then
+            cp -R dist/. pages-artifact
+          else
+            echo "Nenhuma saída estática encontrada" >&2
+            exit 1
+          fi
+          test -f pages-artifact/index.html || { echo "index.html não foi gerado" >&2; find pages-artifact -maxdepth 2 -type f | sort; exit 1; }
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./pages-artifact
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
